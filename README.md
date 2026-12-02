@@ -15,30 +15,30 @@
 - ChatGPT: 설정 › 앱과 커넥터 › 고급에서 개발자 모드 켜기 › 만들기 › 주소에 링크, 인증 없음
 - Codex·Claude Code·Antigravity·Gemini CLI: MCP 설정의 주소(`url`·`serverUrl`)에 링크
 
-## 2. 스킬 설치(판 `v1` 고정)
+## 2. 스킬 설치(판 `v2` 고정)
 
 | 에이전트 | 넣을 곳 | 부르는 법 |
 |---|---|---|
 | Claude Code | `~/.claude/skills/company/` | `/company` 또는 말로 |
 | Codex | `~/.codex/skills/company/` | 말로(스킬 목록에서 company) |
 | Antigravity·Gemini CLI·그 밖의 Agent Skills 지원 에이전트 | `~/.agents/skills/company/` | 말로 |
-| Claude 앱(claude.ai) | 설정 › 기능 › 스킬에 [릴리스 v1](https://github.com/dongwoowith/company-skills/releases/tag/v1)의 `company.zip` 올리기 | 말로 |
+| Claude 앱(claude.ai) | 설정 › 기능 › 스킬에 [릴리스 v2](https://github.com/dongwoowith/company-skills/releases/tag/v2)의 `company.zip` 올리기 | 말로 |
 | ChatGPT 등 스킬 폴더가 없는 앱 | 프로젝트 지침에 `skills/company/SKILL.md` 본문 붙여 넣기 | 말로 |
 
 Claude Code
 ```bash
-d=$(mktemp -d) && git clone --depth 1 --branch v1 https://github.com/dongwoowith/company-skills.git "$d" && rm -rf ~/.claude/skills/company && mkdir -p ~/.claude/skills && cp -R "$d/skills/company" ~/.claude/skills/ && rm -rf "$d"
+d=$(mktemp -d) && git clone --depth 1 --branch v2 https://github.com/dongwoowith/company-skills.git "$d" && rm -rf ~/.claude/skills/company && mkdir -p ~/.claude/skills && cp -R "$d/skills/company" ~/.claude/skills/ && rm -rf "$d"
 ```
 Codex
 ```bash
-d=$(mktemp -d) && git clone --depth 1 --branch v1 https://github.com/dongwoowith/company-skills.git "$d" && rm -rf ~/.codex/skills/company && mkdir -p ~/.codex/skills && cp -R "$d/skills/company" ~/.codex/skills/ && rm -rf "$d"
+d=$(mktemp -d) && git clone --depth 1 --branch v2 https://github.com/dongwoowith/company-skills.git "$d" && rm -rf ~/.codex/skills/company && mkdir -p ~/.codex/skills && cp -R "$d/skills/company" ~/.codex/skills/ && rm -rf "$d"
 ```
 Antigravity·Gemini CLI 등
 ```bash
-d=$(mktemp -d) && git clone --depth 1 --branch v1 https://github.com/dongwoowith/company-skills.git "$d" && rm -rf ~/.agents/skills/company && mkdir -p ~/.agents/skills && cp -R "$d/skills/company" ~/.agents/skills/ && rm -rf "$d"
+d=$(mktemp -d) && git clone --depth 1 --branch v2 https://github.com/dongwoowith/company-skills.git "$d" && rm -rf ~/.agents/skills/company && mkdir -p ~/.agents/skills && cp -R "$d/skills/company" ~/.agents/skills/ && rm -rf "$d"
 ```
 
-받은 판 확인: v1의 `skills/company/SKILL.md` sha256은 `537a01d6b8b702475396c158c5358b99588c5aa6390ee22801773c5c3b8e95fe`이고, 릴리스의 `company.zip` 안에는 이 파일 하나만 들어 있어요.
+받은 판 확인: v2의 `skills/company/SKILL.md` sha256은 `a5cf2fa39bd64e7037463aa738dd8a31d1e2a0c7c3b6ef59b5573c0b0b2a7eb1`이고, 릴리스의 `company.zip` 안에는 이 파일 하나만 들어 있어요.
 ```bash
 shasum -a 256 ~/.claude/skills/company/SKILL.md
 ```
